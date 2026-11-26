@@ -1,0 +1,35 @@
+name: Report a player or a photo
+description: A profile photo that should not be shown, an offensive name, cheating or abuse.
+title: "[Report] "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are read by hand. A photo reported and found unfit is blocked: nobody sees it again and that player's next photos are refused too.
+        This page is public: do not post anyone's personal details.
+  - type: input
+    id: player
+    attributes:
+      label: The player's name, as the app shows it
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is wrong?
+      options:
+        - Profile photo
+        - Name
+        - Cheating
+        - Behaviour in a match
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: When and where you saw it (server, ranked, tournament), and a screenshot if you have one.
+    validations:
+      required: true

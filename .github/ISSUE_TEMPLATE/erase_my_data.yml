@@ -1,0 +1,22 @@
+name: Erase my data
+description: Ask for what the relay keeps about you to be erased.
+title: "[Erase] "
+labels: ["privacy"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        What the relay keeps is listed in [PRIVACY.md](https://github.com/zekromrl123-art/rl-career-online/blob/main/PRIVACY.md). Erasing removes your ratings, ranks, XP, level, challenges, titles and tournament results for good. If you play again later, you start afresh.
+  - type: input
+    id: player
+    attributes:
+      label: Your player name, as the app shows it
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: How can we tell it is your name?
+      description: For example a screenshot of the app's home screen showing your banner, or the friends you play with.
+    validations:
+      required: true

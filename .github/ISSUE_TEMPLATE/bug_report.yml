@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in RL Career Online does not work as it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing. In the app, **Settings > Report a bug** makes a zip of your logs and opens this page: drag that zip into the last box.
+        The zip holds the app's logs of the last 7 days and its version, nothing else of your PC, and your Windows user name is taken out of it.
+        Like everything on this page, it is public.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      placeholder: "Hosting a 2v2 ranked match, the game opened, then the window said..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where in the app?
+      options:
+        - Starting the app
+        - Creating a server
+        - Joining a server
+        - Ranked
+        - Tournaments
+        - Challenges and levels
+        - Friends and parties
+        - Profile or photo
+        - Update
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When (date and time, with your time zone)
+      placeholder: "26 Nov, 21:40 Belgian time"
+  - type: textarea
+    id: logs
+    attributes:
+      label: The zip from Settings > Report a bug
+      description: Drag the zip here.
+    validations:
+      required: true
