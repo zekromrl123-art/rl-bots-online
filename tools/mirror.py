@@ -2,7 +2,8 @@
 """Puts each new version of RL Career Online on this repository's Releases page.
 
 Run by .github/workflows/mirror.yml every 10 minutes:
-1. asks the relay (secret RELAY, "host:port") which version it serves: its build time, size and SHA-256;
+1. asks the relay (the address in this repository's relay.json, the one every copy of the app follows; else
+   the secret RELAY, "host:port") which version it serves: its build time, size and SHA-256;
 2. if this repository already has the release v<version> with RLCareerOnline.exe, stops there;
 3. else fetches the file from the relay the way the app does (UDP, parts of 900 bytes), checks its size and
    SHA-256, publishes it as the release v<version> (marked latest) and keeps the five newest releases.
@@ -27,6 +28,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import deque
+from pathlib import Path
 
 MAGIC, PROTOCOL = b"RLCD", 1
 REQUEST_SIZE, MAX_DATAGRAM = 600, 1400  # the relay answers no request shorter than its answer
@@ -71,6 +73,20 @@ def decode(data: bytes) -> dict | None:
     except (UnicodeDecodeError, ValueError):
         return None
     return message if isinstance(message, dict) else None
+
+
+def pointer(path: Path) -> str | None:
+    """"host:port" from relay.json (as the app reads it); None when there is no usable one."""
+    try:
+        value = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(value, dict):
+        return None
+    relay, port = value.get("relay"), value.get("control_port", 7700)
+    if not isinstance(relay, str) or not relay.strip() or isinstance(port, bool) or not isinstance(port, int):
+        return None
+    return f"{relay.strip()}:{port}"
 
 
 def relay_address(text: str) -> tuple[str, int]:
@@ -233,9 +249,9 @@ def publish(repo: str, token: str, version: str, size: int, sha: str, data: byte
 
 def main() -> int:
     repo, token = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GITHUB_TOKEN", "")
-    relay = os.environ.get("RELAY", "")
+    relay = pointer(Path(__file__).resolve().parent.parent / "relay.json") or os.environ.get("RELAY", "")
     if not (repo and token and relay):
-        print("GITHUB_REPOSITORY, GITHUB_TOKEN and RELAY are needed.")
+        print("GITHUB_REPOSITORY, GITHUB_TOKEN and a relay (relay.json or RELAY) are needed.")
         return 2
     try:
         address = relay_address(relay)
