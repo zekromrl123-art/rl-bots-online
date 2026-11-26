@@ -1,0 +1,30 @@
+# Every 10 minutes: when the relay serves a version this page does not have yet, it is fetched from the relay,
+# checked and published as a release (tools/mirror.py). The app downloads it from here, much faster than from
+# the relay, and checks it against the size and SHA-256 the relay signs.
+name: Mirror the app's new version
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - name: Publish the relay's version
+        run: python3 tools/mirror.py
+        env:
+          RELAY: ${{ secrets.RELAY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
