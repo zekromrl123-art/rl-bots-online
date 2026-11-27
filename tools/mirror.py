@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Puts each new version of RL Bots Online (RL Career Online until 27 Nov 2026) on this repository's Releases page.
+"""Puts each new version of RL Bots Online on this repository's Releases page.
 
 Run by .github/workflows/mirror.yml every 10 minutes:
 1. asks the relay (the address in this repository's relay.json, the one every copy of the app follows; else
    the secret RELAY, "host:port") which version it serves: its build time, size and SHA-256;
-2. if this repository already has the release v<version> with its two files, stops there;
+2. if this repository already has the release v<version> with its file, stops there;
 3. else fetches the file from the relay the way the app does (UDP, parts of 900 bytes), checks its size and
    SHA-256, publishes it as the release v<version> (marked latest) and keeps the five newest releases. The file
-   goes up twice: RLCareerOnline.exe, what the copies already installed download (updater.RELEASES), and
-   RLBotsOnline.exe, what people download since the game is called RL Bots Online.
+   is RLBotsOnline.exe: what people download and what the app's updates fetch (updater.RELEASES).
 
 The app trusts nothing from here: each copy checks what it downloads against the size and SHA-256 the relay
 signs with its own key, and takes the relay's copy when they differ.
@@ -38,7 +37,7 @@ PART = 900
 WINDOW, RATE, WAIT, PATIENCE = 32, 400.0, 1.0, 30.0  # parts asked at once, a second, again after, give up after
 MAX_SIZE = 64 * 1024 * 1024
 KEEP = 5
-ASSETS = ("RLCareerOnline.exe", "RLBotsOnline.exe")  # the installed copies' updaters', then people's (27 Nov 2026)
+ASSETS = ("RLBotsOnline.exe",)  # people's and the updates' (27 Nov 2026: the first name dropped)
 ASSET = ASSETS[-1]  # the one the notes and the links name
 API, UPLOADS = "https://api.github.com", "https://uploads.github.com"
 TAG = re.compile(r"v\d{12}")
@@ -187,7 +186,7 @@ def fetch(address: tuple[str, int], version: str, size: int) -> bytes:
 def github(method: str, url: str, token: str, *, body: object = None, data: bytes | None = None,
            content_type: str | None = None) -> tuple[int, object]:
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
-               "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "rl-career-online-mirror"}
+               "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "rl-bots-online-mirror"}
     if body is not None:
         data, content_type = json.dumps(body).encode("utf-8"), "application/json"
     if content_type:
