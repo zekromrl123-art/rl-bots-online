@@ -1,14 +1,12 @@
 # RL Bots Online
 
-*Called RL Career Online until 27 Nov 2026.*
-
 Play Rocket League series online with your friends and with bots: create or join a server from a live list, play
 ranked and tournaments, and level up with daily and weekly challenges. A free fan project for Windows, built on
 [RLBot](https://rlbot.org).
 
-### [Download RLBotsOnline.exe](https://github.com/zekromrl123-art/rl-career-online/releases/latest/download/RLBotsOnline.exe)
+### [Download RLBotsOnline.exe](https://github.com/zekromrl123-art/rl-bots-online/releases/latest/download/RLBotsOnline.exe)
 
-Windows, about 47 MB. Every version, with its size and SHA-256: [Releases](https://github.com/zekromrl123-art/rl-career-online/releases).
+Windows, about 47 MB. Every version, with its size and SHA-256: [Releases](https://github.com/zekromrl123-art/rl-bots-online/releases).
 
 > **Beta.** This is a test version: expect bugs, and expect ratings, XP and titles to be reset before the beta
 > ends. There is no anti-cheat yet: results come from the players' own apps, so play ranked for fun.
@@ -44,13 +42,13 @@ Windows, about 47 MB. Every version, with its size and SHA-256: [Releases](https
 ## Found a bug?
 
 In the app: **Settings > Report a bug**. It makes a zip of the app's logs and opens the
-[bug form](https://github.com/zekromrl123-art/rl-career-online/issues/new?template=bug_report.yml): say what
+[bug form](https://github.com/zekromrl123-art/rl-bots-online/issues/new?template=bug_report.yml): say what
 happened and drag the zip into it. The zip holds the logs of the last 7 days and the app's version, nothing else
 of your PC, without your Windows user name. Issues are public.
 
 ## A player, a name or a photo to report?
 
-Use the [report form](https://github.com/zekromrl123-art/rl-career-online/issues/new?template=report_player.yml).
+Use the [report form](https://github.com/zekromrl123-art/rl-bots-online/issues/new?template=report_player.yml).
 A photo found unfit is blocked for good: nobody sees it again.
 
 ## Privacy
@@ -76,10 +74,10 @@ by Epic. This material is not official and is not endorsed by Epic.
 
 ## En français
 
-**RL Bots Online** (anciennement RL Career Online) : des séries Rocket League en ligne avec tes potes et des bots. Serveurs, ranked, tournois,
+**RL Bots Online** : des séries Rocket League en ligne avec tes potes et des bots. Serveurs, ranked, tournois,
 défis quotidiens et hebdo, niveaux. Projet de fan gratuit, pour Windows.
 
-- **Télécharger :** [RLBotsOnline.exe](https://github.com/zekromrl123-art/rl-career-online/releases/latest/download/RLBotsOnline.exe)
+- **Télécharger :** [RLBotsOnline.exe](https://github.com/zekromrl123-art/rl-bots-online/releases/latest/download/RLBotsOnline.exe)
 - Il te faut Rocket League (Steam ou Epic) et RLBot v5, installé depuis [rlbot.org](https://rlbot.org) avec son
   pack de bots.
 - Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » : clique sur

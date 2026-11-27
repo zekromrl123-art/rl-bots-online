@@ -30,7 +30,7 @@ Ripple for RLBot is (c) 2026 Rolv, released under
 - **This app holds no copy of Ripple.** At full strength, Ripple is the one RLBot's bot pack installs. For a
   level below its best, the host's PC fetches Ripple's code and models itself from the repository above
   (`rlco_app/ripple_files.py`), checks each file against a SHA-256 list, and keeps them, with Ripple's own
-  LICENSE and NOTICE beside them, in `%LOCALAPPDATA%\RL Career Online\ripple`.
+  LICENSE and NOTICE beside them, in `%LOCALAPPDATA%\RL Bots Online\ripple`.
 - The Rocket League collision meshes in that repository are excluded from Ripple's licence by its own NOTICE.
   They are fetched with the rest; this app holds no copy of them either.
 - **Changes.** Nothing in Ripple's files. `rlco_app/ripple_run.py` runs Ripple's own class and changes four
