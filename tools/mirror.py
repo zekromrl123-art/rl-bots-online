@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Puts each new version of RL Career Online on this repository's Releases page.
+"""Puts each new version of RL Bots Online (RL Career Online until 27 Nov 2026) on this repository's Releases page.
 
 Run by .github/workflows/mirror.yml every 10 minutes:
 1. asks the relay (the address in this repository's relay.json, the one every copy of the app follows; else
    the secret RELAY, "host:port") which version it serves: its build time, size and SHA-256;
-2. if this repository already has the release v<version> with RLCareerOnline.exe, stops there;
+2. if this repository already has the release v<version> with its two files, stops there;
 3. else fetches the file from the relay the way the app does (UDP, parts of 900 bytes), checks its size and
-   SHA-256, publishes it as the release v<version> (marked latest) and keeps the five newest releases.
+   SHA-256, publishes it as the release v<version> (marked latest) and keeps the five newest releases. The file
+   goes up twice: RLCareerOnline.exe, what the copies already installed download (updater.RELEASES), and
+   RLBotsOnline.exe, what people download since the game is called RL Bots Online.
 
 The app trusts nothing from here: each copy checks what it downloads against the size and SHA-256 the relay
 signs with its own key, and takes the relay's copy when they differ.
@@ -36,7 +38,8 @@ PART = 900
 WINDOW, RATE, WAIT, PATIENCE = 32, 400.0, 1.0, 30.0  # parts asked at once, a second, again after, give up after
 MAX_SIZE = 64 * 1024 * 1024
 KEEP = 5
-ASSET = "RLCareerOnline.exe"
+ASSETS = ("RLCareerOnline.exe", "RLBotsOnline.exe")  # the installed copies' updaters', then people's (27 Nov 2026)
+ASSET = ASSETS[-1]  # the one the notes and the links name
 API, UPLOADS = "https://api.github.com", "https://uploads.github.com"
 TAG = re.compile(r"v\d{12}")
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
@@ -204,7 +207,7 @@ def github(method: str, url: str, token: str, *, body: object = None, data: byte
 
 def title(version: str) -> str:
     year, month, day, hour, minute = version[:4], int(version[4:6]), int(version[6:8]), version[8:10], version[10:12]
-    return f"RL Career Online, {day} {MONTHS[month - 1]} {year} {hour}:{minute} UTC"
+    return f"RL Bots Online, {day} {MONTHS[month - 1]} {year} {hour}:{minute} UTC"
 
 
 def notes(size: int, sha: str) -> str:
@@ -236,15 +239,26 @@ def publish(repo: str, token: str, version: str, size: int, sha: str, data: byte
                                  body={"tag_name": tag, "name": title(version), "body": notes(size, sha), "make_latest": "true"})
         if status != 201 or not isinstance(release, dict):
             raise Failure(f"The release could not be made: {status} {release}")
-    for asset in release.get("assets", []):  # a file left half way by an earlier run
-        if asset.get("name") == ASSET:
+    urls = {}
+    for name in ASSETS:
+        there = [asset for asset in release.get("assets", []) if asset.get("name") == name]
+        if any(complete(asset, size) for asset in there):
+            urls[name] = str(there[0].get("browser_download_url"))
+            continue
+        for asset in there:  # a file left half way by an earlier run
             github("DELETE", f"{API}/repos/{repo}/releases/assets/{asset['id']}", token)
-    status, asset = github("POST", f"{UPLOADS}/repos/{repo}/releases/{release['id']}/assets?name={ASSET}", token,
-                           data=data, content_type="application/octet-stream")
-    if status != 201 or not isinstance(asset, dict) or asset.get("size") != size:
-        raise Failure(f"The file could not be put on the release: {status} {asset}")
+        status, asset = github("POST", f"{UPLOADS}/repos/{repo}/releases/{release['id']}/assets?name={name}", token,
+                               data=data, content_type="application/octet-stream")
+        if status != 201 or not isinstance(asset, dict) or asset.get("size") != size:
+            raise Failure(f"{name} could not be put on the release: {status} {asset}")
+        urls[name] = str(asset.get("browser_download_url"))
     github("PATCH", f"{API}/repos/{repo}/releases/{release['id']}", token, body={"make_latest": "true"})
-    return str(asset.get("browser_download_url"))
+    return urls[ASSET]
+
+
+def complete(asset: dict, size: int) -> bool:
+    """A file of a release fully put up, of the size the relay announced."""
+    return asset.get("state") == "uploaded" and asset.get("size") == size
 
 
 def main() -> int:
@@ -262,8 +276,8 @@ def main() -> int:
         version, size, sha = version_info
         status, release = github("GET", f"{API}/repos/{repo}/releases/tags/v{version}", token)
         release = release if status == 200 and isinstance(release, dict) else None
-        if release is not None and any(asset.get("name") == ASSET and asset.get("state") == "uploaded"
-                                       and asset.get("size") == size for asset in release.get("assets", [])):
+        if release is not None and all(any(asset.get("name") == name and complete(asset, size) for asset in release.get("assets", []))
+                                       for name in ASSETS):
             print(f"v{version} is on GitHub already.")
             return 0
         print(f"New version {version} ({size:,} bytes): fetching it from the relay...")
