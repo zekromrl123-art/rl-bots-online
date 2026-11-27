@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        What the relay keeps is listed in [PRIVACY.md](https://github.com/zekromrl123-art/rl-career-online/blob/main/PRIVACY.md). Erasing removes your ratings, ranks, XP, level, challenges, titles and tournament results for good. If you play again later, you start afresh.
+        What the relay keeps is listed in [PRIVACY.md](https://github.com/zekromrl123-art/rl-bots-online/blob/main/PRIVACY.md). Erasing removes your ratings, ranks, XP, level, challenges, titles and tournament results for good. If you play again later, you start afresh.
   - type: input
     id: player
     attributes:
