@@ -1,6 +1,6 @@
 # Privacy
 
-RL Career Online is a fan project run by one person, [zekromrl123-art](https://github.com/zekromrl123-art). This
+RL Bots Online (called RL Career Online until 27 Nov 2026) is a fan project run by one person, [zekromrl123-art](https://github.com/zekromrl123-art). This
 page says what the project's relay (a server in Stockholm, Sweden) keeps about you, and how to have it erased.
 There is no account: no email, no password, no payment.
 
@@ -18,7 +18,7 @@ There is no account: no email, no password, no payment.
   games directly, so each can see the other's internet address, as in any game played peer to peer. Guests do
   not see each other's. Turn it off and everything goes through the relay: players only see the relay's address.
 - **Your name and photo are seen by the other players**: in the server list, in matches, in leaderboards.
-- **On your PC** the app keeps your profile, your settings and its logs in `%LOCALAPPDATA%\RL Career Online`.
+- **On your PC** the app keeps your profile, your settings and its logs in `%LOCALAPPDATA%\RL Career Online` (the folder keeps the app's first name).
   Nothing of it leaves your PC, except the zip you choose to attach to a bug report (the app's logs of the last 7
   days and its version, with your Windows user name taken out). Bug reports are public on GitHub.
 - The app does not read your game's files, your Steam or Epic account, or any other file of your PC.

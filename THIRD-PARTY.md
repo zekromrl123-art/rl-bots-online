@@ -1,6 +1,6 @@
-# Third-party notices - RL Career Online
+# Third-party notices - RL Bots Online
 
-RL Career Online is a free, non-commercial fan project. It is not affiliated with Psyonix or Epic Games, and
+RL Bots Online is a free, non-commercial fan project. It is not affiliated with Psyonix or Epic Games, and
 no author named below endorses it.
 
 Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved
@@ -8,7 +8,7 @@ by Epic. This material is not official and is not endorsed by Epic.
 
 ## Rocket League's pictures
 
-The Rocket League logo, the arena pictures, the rank emblems, the season reward pictures, the playlist
+The arena pictures, the rank emblems, the season reward pictures, the playlist
 pictures, those of the Play screen, the tournament cards' pictures, the challenges' reward badges and the level
 borders (`rlco_app/ui/assets`, the last three in `assets/tourney`, `assets/xp` and `assets/borders`, added on 26 Nov
 2026) are Psyonix's. They are shown as a fan's nod to the game, by the
@@ -40,7 +40,7 @@ Ripple for RLBot is (c) 2026 Rolv, released under
 - **Our file's licence.** `rlco_app/ripple_run.py` is adapted from RL Career Hub's
   `rlbot/ripple/ripple_strength.py` by STA & Elekid, which their notice offers under CC BY-NC-SA 4.0. It is
   offered under CC BY-NC-SA 4.0 too. What was changed from their file is listed at its top.
-- **NonCommercial.** Because of this, RL Career Online may not be sold nor distributed for commercial advantage.
+- **NonCommercial.** Because of this, RL Bots Online may not be sold nor distributed for commercial advantage.
 
 ## RL Career Hub, by STA & Elekid
 

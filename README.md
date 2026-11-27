@@ -1,10 +1,12 @@
-# RL Career Online
+# RL Bots Online
+
+*Called RL Career Online until 27 Nov 2026.*
 
 Play Rocket League series online with your friends and with bots: create or join a server from a live list, play
 ranked and tournaments, and level up with daily and weekly challenges. A free fan project for Windows, built on
 [RLBot](https://rlbot.org).
 
-### [Download RLCareerOnline.exe](https://github.com/zekromrl123-art/rl-career-online/releases/latest/download/RLCareerOnline.exe)
+### [Download RLBotsOnline.exe](https://github.com/zekromrl123-art/rl-career-online/releases/latest/download/RLBotsOnline.exe)
 
 Windows, about 47 MB. Every version, with its size and SHA-256: [Releases](https://github.com/zekromrl123-art/rl-career-online/releases).
 
@@ -24,11 +26,11 @@ Windows, about 47 MB. Every version, with its size and SHA-256: [Releases](https
 
 ## First launch
 
-1. Put `RLCareerOnline.exe` in a folder of its own: it updates itself there.
+1. Put `RLBotsOnline.exe` in a folder of its own: it updates itself there.
 2. Windows may say **"Windows protected your PC"**, because the app is not code-signed. Click **More info**,
    then **Run anyway**. Some antivirus programs also flag apps packed this way; each version's SHA-256 is on its
    release, if you want to check the file.
-3. Give your player name, your game store and your region.
+3. Give your player name, your game store and your region (Europe; North America is coming soon).
 4. Close Rocket League before you create or join a server: the app starts the game itself.
 
 ## Good to know
@@ -64,7 +66,7 @@ What the relay keeps about you, and how to have it erased: [PRIVACY.md](PRIVACY.
 - The Montserrat font (SIL Open Font License 1.1).
 - The full list, with licences: [THIRD-PARTY.md](THIRD-PARTY.md).
 
-RL Career Online is free and has no commercial aim: it may not be sold. Fan project, not affiliated with
+RL Bots Online is free and has no commercial aim: it may not be sold. Fan project, not affiliated with
 Psyonix or Epic Games.
 
 Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved
@@ -74,10 +76,10 @@ by Epic. This material is not official and is not endorsed by Epic.
 
 ## En français
 
-**RL Career Online** : des séries Rocket League en ligne avec tes potes et des bots. Serveurs, ranked, tournois,
+**RL Bots Online** (anciennement RL Career Online) : des séries Rocket League en ligne avec tes potes et des bots. Serveurs, ranked, tournois,
 défis quotidiens et hebdo, niveaux. Projet de fan gratuit, pour Windows.
 
-- **Télécharger :** [RLCareerOnline.exe](https://github.com/zekromrl123-art/rl-career-online/releases/latest/download/RLCareerOnline.exe)
+- **Télécharger :** [RLBotsOnline.exe](https://github.com/zekromrl123-art/rl-career-online/releases/latest/download/RLBotsOnline.exe)
 - Il te faut Rocket League (Steam ou Epic) et RLBot v5, installé depuis [rlbot.org](https://rlbot.org) avec son
   pack de bots.
 - Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » : clique sur
